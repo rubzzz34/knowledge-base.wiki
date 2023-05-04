@@ -24,3 +24,14 @@ Delete the text below:
 Save the file and close the Command Prompt.
 Restart your computer.
 If this method does not work for you or if some of the steps are not available on your computer, try the solution below.
+
+# Démarrage en loop sur WinRE
+
+En cas de démarrage en boucle sur WinRE et en contexte de virtualization. Pour reprendre la main:
+- passer le controleur SCSI en LSI SAS
+- démarrer en WinRE
+- s'authentifier avec compte local puis ouverture CLI
+- bcdedit /set {default} recoveryenabled No
+- arrêt VM
+- repasser le controleur SCSI à la valeur originale 
+- redémarrer la VM
